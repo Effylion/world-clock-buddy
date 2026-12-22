@@ -1,0 +1,31 @@
+app.js
+  s_4fa3abe565aef2::t_bcecb7f6aa2a72 1-470
+i18n.js
+  s_4fa3abe565aef2::t_59b4a8cb36084d 1-109
+index.html
+  s_4fa3abe565aef2::t_4e3707db7f1b62 1-57
+manifest.json
+  s_4fa3abe565aef2::t_04b6327bbf0da5 1-15
+style.css
+  s_4fa3abe565aef2::t_34df2540be389c 1-417
+sw.js
+  s_4fa3abe565aef2::t_875a16cd26ce9a 1-38
+timezones.js
+  s_4fa3abe565aef2::t_add98b25a7953f 1-128
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "40a5b9c3741eb2049234e28829fa1ce500246bb8",
+  "prompts": {},
+  "sessions": {
+    "s_4fa3abe565aef2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03f71146-133b-44dc-ba2f-0c7f9d1b33f8",
+        "model": "unknown"
+      },
+      "human_author": "Effy <didi@Effys-Vending-Machine.local>"
+    }
+  }
+}
