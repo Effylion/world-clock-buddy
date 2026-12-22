@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>世界时钟 · World Clock Buddy</title>
+<meta name="theme-color" content="#2b6cb0">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-icon">🕐</span>
+    <span class="brand-name" data-i18n="brand">世界时钟</span>
+  </div>
+
+  <div class="search-wrap">
+    <input id="citySearch" type="text" data-i18n-placeholder="searchPlaceholder" placeholder="添加城市或时区，如 新加坡 / Singapore" autocomplete="off">
+    <div id="searchResults" class="search-results hidden"></div>
+  </div>
+
+  <div class="topbar-actions">
+    <div class="zoom-group" data-i18n-title="zoomTitle" title="调整时间轴缩放">
+      <button id="zoomOutBtn" class="pill-btn icon-btn" data-i18n-title="zoomOut" title="缩小">－</button>
+      <button id="zoomInBtn" class="pill-btn icon-btn" data-i18n-title="zoomIn" title="放大">＋</button>
+    </div>
+    <button id="langToggle" class="pill-btn" title="Switch language">EN</button>
+    <button id="formatToggle" class="pill-btn" data-i18n-title="formatTitle" title="切换 12/24 小时制">24h</button>
+    <button id="nowBtn" class="pill-btn" data-i18n-title="nowTitle" title="回到当前时刻" data-i18n="now">现在</button>
+  </div>
+</header>
+
+<div class="date-strip" id="dateStrip"></div>
+
+<main id="rows" class="rows"></main>
+
+<div class="empty-state hidden" id="emptyState">
+  <p data-i18n="emptyState">还没有添加城市，使用上方搜索框添加一个吧</p>
+</div>
+
+<footer class="legend">
+  <span class="legend-item"><i class="dot night"></i><span data-i18n="night">深夜</span></span>
+  <span class="legend-item"><i class="dot morning"></i><span data-i18n="morning">清晨</span></span>
+  <span class="legend-item"><i class="dot day"></i><span data-i18n="day">白天</span></span>
+  <span class="legend-item"><i class="dot evening"></i><span data-i18n="evening">傍晚</span></span>
+  <span class="legend-item hint" data-i18n="hint">拖动时间轴查看任意时刻的对应时间</span>
+</footer>
+
+<script src="timezones.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

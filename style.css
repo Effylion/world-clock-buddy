@@ -1,0 +1,417 @@
+:root {
+  --bg: #f4f5f6;
+  --panel: #ffffff;
+  --border: #e3e6ea;
+  --text: #1f2937;
+  --text-dim: #6b7280;
+  --accent: #3a7fc1;
+  --accent-light: #dbeafe;
+  --now-line: #e53e3e;
+  --pick-line: #3a7fc1;
+
+  --night: #3a4a6b;
+  --night-text: #e6ebf5;
+  --morning: #a9c0e0;
+  --morning-text: #2a3a52;
+  --day: #fdf6e8;
+  --day-text: #8a6d2f;
+  --evening: #7e9bcb;
+  --evening-text: #1c2a4a;
+
+  --cell-width: 36px;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+  height: 100%;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 30;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand-icon { font-size: 18px; }
+
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  max-width: 420px;
+}
+
+#citySearch {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: #f9fafb;
+  outline: none;
+}
+#citySearch:focus {
+  border-color: var(--accent);
+  background: #fff;
+}
+
+.search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+  max-height: 320px;
+  overflow-y: auto;
+  z-index: 40;
+}
+.search-results.hidden { display: none; }
+
+.search-result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f1f1f1;
+}
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover,
+.search-result-item.active {
+  background: var(--accent-light);
+}
+.search-result-name {
+  font-weight: 600;
+  font-size: 14px;
+}
+.search-result-name .en {
+  font-weight: 400;
+  color: var(--text-dim);
+  margin-left: 6px;
+  font-size: 12px;
+}
+.search-result-offset {
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  margin-left: 8px;
+}
+.search-empty {
+  padding: 14px 12px;
+  color: var(--text-dim);
+  font-size: 13px;
+}
+
+.topbar-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.pill-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.pill-btn:hover { background: #f3f4f6; }
+.pill-btn.active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.zoom-group {
+  display: flex;
+  gap: 4px;
+  margin-right: 4px;
+}
+.icon-btn {
+  padding: 7px 11px;
+  font-size: 15px;
+  line-height: 1;
+}
+.icon-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.icon-btn:disabled:hover {
+  background: #fff;
+}
+
+/* Date strip */
+.date-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  overflow-x: auto;
+  position: sticky;
+  top: 54px;
+  z-index: 25;
+}
+.date-pill {
+  padding: 5px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  color: var(--text-dim);
+  font-weight: 600;
+}
+.date-pill.active {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+.date-pill:hover:not(.active) { background: #f3f4f6; }
+
+/* Rows */
+.rows {
+  padding: 8px 0 24px;
+}
+
+.city-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+.city-row.home { background: #fafbff; }
+
+.city-info {
+  width: 150px;
+  flex-shrink: 0;
+  padding: 5px 8px 5px 12px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+
+.city-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-height: 18px;
+}
+
+.city-offset-badge {
+  font-size: 10px;
+  color: var(--text-dim);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.city-row-actions {
+  display: flex;
+  gap: 1px;
+  flex-shrink: 0;
+}
+.row-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 12px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.row-btn:hover { background: #eef0f3; color: var(--text); }
+.row-btn.pinned { color: #d97706; }
+
+.city-name-line {
+  margin-top: 2px;
+  font-weight: 700;
+  font-size: 13px;
+  min-width: 0;
+  overflow: hidden;
+}
+.city-name-line .city-name-text {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.city-meta-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+}
+.city-country-text {
+  font-size: 10px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.city-tz-abbr {
+  flex-shrink: 0;
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: #f1f2f4;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+.city-current-time {
+  font-size: 15px;
+  font-weight: 700;
+  margin-top: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.city-current-date {
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.timeline-scroll {
+  flex: 1;
+  overflow-x: auto;
+  overflow-y: hidden;
+  position: relative;
+  scrollbar-width: thin;
+}
+.timeline-scroll::-webkit-scrollbar { height: 6px; }
+.timeline-scroll::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+
+.timeline-track {
+  display: flex;
+  height: 100%;
+  min-height: 44px;
+  position: relative;
+}
+
+.hour-cell {
+  width: var(--cell-width);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  position: relative;
+  border-right: 1px solid rgba(0,0,0,0.04);
+  user-select: none;
+}
+.hour-cell .ampm {
+  font-size: 9px;
+  font-weight: 500;
+  opacity: 0.7;
+}
+
+.hour-cell.night { background: var(--night); color: var(--night-text); }
+.hour-cell.morning { background: var(--morning); color: var(--morning-text); }
+.hour-cell.day { background: var(--day); color: var(--day-text); }
+.hour-cell.evening { background: var(--evening); color: var(--evening-text); }
+
+.hour-cell.day-boundary {
+  border-left: 2px solid rgba(0,0,0,0.25);
+}
+.day-label {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 8px;
+  font-weight: 700;
+  opacity: 0.8;
+  white-space: nowrap;
+}
+
+.hour-cell.selected {
+  outline: 3px solid var(--pick-line);
+  outline-offset: -3px;
+  box-shadow: 0 0 0 3px rgba(58,127,193,0.35), inset 0 0 0 9999px rgba(58,127,193,0.22);
+  z-index: 3;
+}
+
+/* now line + pick line are full-column highlight overlays per row, simpler via background on matching cell index handled in JS by marking class */
+.hour-cell.is-now {
+  box-shadow: inset 0 0 0 9999px rgba(229,62,62,0.18);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-dim);
+}
+.empty-state.hidden { display: none; }
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 14px 16px 28px;
+  font-size: 12px;
+  color: var(--text-dim);
+  align-items: center;
+}
+.legend-item { display: flex; align-items: center; gap: 6px; }
+.legend-item.hint { margin-left: auto; font-style: normal; }
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.dot.night { background: var(--night); }
+.dot.morning { background: var(--morning); }
+.dot.day { background: var(--day); }
+.dot.evening { background: var(--evening); }
+
+@media (max-width: 640px) {
+  :root { --cell-width: 30px; }
+  .topbar { flex-wrap: wrap; }
+  .city-info { width: 100px; padding-left: 8px; padding-right: 6px; }
+  .city-name-line { font-size: 12px; }
+  .city-tz-abbr { display: none; }
+  .city-current-time { font-size: 14px; }
+  .hour-cell { font-size: 11px; }
+  .legend-item.hint { display: none; }
+}
