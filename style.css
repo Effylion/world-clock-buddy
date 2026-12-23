@@ -174,18 +174,35 @@ button {
 }
 
 /* Date strip */
+.date-strip-wrap {
+  display: flex;
+  align-items: stretch;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 54px;
+  z-index: 25;
+}
+.date-arrow {
+  flex-shrink: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: 700;
+  width: 32px;
+}
+.date-arrow:hover { background: #f3f4f6; color: var(--text); }
 .date-strip {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 8px 16px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
   font-size: 13px;
   overflow-x: auto;
-  position: sticky;
-  top: 54px;
-  z-index: 25;
+  flex: 1;
+  min-width: 0;
 }
 .date-pill {
   padding: 5px 12px;

@@ -14,6 +14,7 @@ let cities = loadCities();
 let use24h = (localStorage.getItem(FORMAT_KEY) || "24") === "24";
 let selectedMs = null;      // ms epoch for the user-picked column, null = following "now"
 let baseDayOffset = 0;      // which day strip is active, 0 = today
+let dateStripWindowStart = -1; // first day offset shown in the date strip (relative to today)
 let tickTimer = null;
 let zoomIndex = loadZoomIndex();
 
@@ -143,10 +144,13 @@ function render() {
   renderEmptyState();
 }
 
+const DATE_STRIP_DAYS = 6;
+
 function renderDateStrip(anchorMs) {
   const strip = document.getElementById("dateStrip");
   strip.innerHTML = "";
-  for (let d = -1; d <= 4; d++) {
+  for (let i = 0; i < DATE_STRIP_DAYS; i++) {
+    const d = dateStripWindowStart + i;
     const dayMs = anchorMs + d * 86400000;
     const f = wallFields(HOME_TZ, dayMs);
     const pill = document.createElement("div");
@@ -420,6 +424,7 @@ document.getElementById("formatToggle").textContent = use24h ? "24h" : "12h";
 document.getElementById("nowBtn").addEventListener("click", () => {
   selectedMs = null;
   baseDayOffset = 0;
+  dateStripWindowStart = -1;
   render();
   requestAnimationFrame(scrollToNowOnce);
 });
@@ -442,6 +447,15 @@ document.getElementById("langToggle").addEventListener("click", () => {
   saveLang(currentLang);
   applyStaticI18n();
   render();
+});
+
+document.getElementById("dateStripPrev").addEventListener("click", () => {
+  dateStripWindowStart -= 3;
+  renderDateStrip(getAnchorMs());
+});
+document.getElementById("dateStripNext").addEventListener("click", () => {
+  dateStripWindowStart += 3;
+  renderDateStrip(getAnchorMs());
 });
 
 // ---------- Init ----------
