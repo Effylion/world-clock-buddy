@@ -1,0 +1,19 @@
+sw.js
+  s_4fa3abe565aef2::t_06ece4a5924f31 1,7,28,30-35
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a1adb90dcb350594f093f0c259fdd54782f8a7b8",
+  "prompts": {},
+  "sessions": {
+    "s_4fa3abe565aef2": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "03f71146-133b-44dc-ba2f-0c7f9d1b33f8",
+        "model": "unknown"
+      },
+      "human_author": "Effy <didi@Effys-Vending-Machine.local>"
+    }
+  }
+}
